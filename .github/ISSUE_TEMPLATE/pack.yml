@@ -1,0 +1,19 @@
+name: Request a tool pack
+description: Describe a reusable capability with public documentation.
+title: "[Pack] "
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What task would this make easier?
+      description: Use invented examples. Omit credentials, private project names and internal URLs.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Public API, MCP server or CLI documentation
+  - type: textarea
+    id: effects
+    attributes:
+      label: Expected reads, changes, costs or other side effects

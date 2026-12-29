@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "name": "n8n",
+  "version": "1.0.0",
+  "description": "Discover n8n's public API from the published OpenAPI document",
+  "source": {
+    "kind": "openapi",
+    "spec": "https://n8n-openapi-dfb.pages.dev/v1/openapi.yml",
+    "base_url_env": "N8N_API_URL",
+    "auth": {"header": "X-N8N-API-KEY", "env": "N8N_API_KEY"}
+  }
+}

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nexus-pack-calendar"
+version = "1.0.0"
+description = "Find shared free time across calendars with explicit time offsets."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["tzdata>=2024.1"]
+
+[project.urls]
+Homepage = "https://github.com/Superfishintights/nexus-packs/tree/main/packs/calendar"
+Documentation = "https://github.com/Superfishintights/nexus-packs/blob/main/docs/native-packs.md"
+Issues = "https://github.com/Superfishintights/nexus-packs/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.entry-points."nexus_packs.providers"]
+calendar = "nexus_pack_calendar"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nexus_pack_calendar"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/README.md", "/LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": "github",
+  "version": "1.0.0",
+  "description": "Read public GitHub repository and release metadata without signing in.",
+  "source": {
+    "kind": "openapi",
+    "spec": "github.openapi.json",
+    "base_url": "https://api.github.com"
+  }
+}

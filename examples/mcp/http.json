@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": "counter-http",
+  "version": "1.0.0",
+  "description": "Count words through a loopback MCP endpoint.",
+  "source": {
+    "kind": "mcp",
+    "transport": "streamable_http",
+    "url": "http://127.0.0.1:18765/mcp"
+  }
+}

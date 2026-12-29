@@ -1,0 +1,42 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Public repository metadata", "version": "1.0.0"},
+  "components": {
+    "parameters": {
+      "owner": {
+        "name": "owner", "in": "path", "required": true,
+        "schema": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}$"}
+      },
+      "repo": {
+        "name": "repo", "in": "path", "required": true,
+        "schema": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,100}$"}
+      }
+    }
+  },
+  "paths": {
+    "/repos/{owner}/{repo}": {
+      "parameters": [
+        {"$ref": "#/components/parameters/owner"}, {"$ref": "#/components/parameters/repo"}
+      ],
+      "get": {
+        "operationId": "repository",
+        "summary": "Read metadata for a public GitHub repository. Sends the owner and repository to GitHub.",
+        "responses": {"200": {"description": "Repository metadata", "content": {"application/json": {
+          "schema": {"type": "object", "required": ["full_name", "html_url"]}
+        }}}}
+      }
+    },
+    "/repos/{owner}/{repo}/releases/latest": {
+      "parameters": [
+        {"$ref": "#/components/parameters/owner"}, {"$ref": "#/components/parameters/repo"}
+      ],
+      "get": {
+        "operationId": "latest_release",
+        "summary": "Read the latest public GitHub release, including the tag and assets.",
+        "responses": {"200": {"description": "Release metadata", "content": {"application/json": {
+          "schema": {"type": "object", "required": ["tag_name", "assets"]}
+        }}}}
+      }
+    }
+  }
+}

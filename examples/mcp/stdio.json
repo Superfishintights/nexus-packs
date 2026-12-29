@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "name": "counter",
+  "version": "1.0.0",
+  "description": "Count words using a local MCP server.",
+  "source": {
+    "kind": "mcp",
+    "transport": "stdio",
+    "command": "python",
+    "args": ["examples/mcp/server.py"]
+  }
+}

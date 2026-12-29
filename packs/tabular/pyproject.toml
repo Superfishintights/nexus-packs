@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nexus-pack-tabular"
+version = "1.0.0"
+description = "Select columns and count groups in CSV text or flat JSON records."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Superfishintights/nexus-packs/tree/main/packs/tabular"
+Documentation = "https://github.com/Superfishintights/nexus-packs/blob/main/docs/native-packs.md"
+Issues = "https://github.com/Superfishintights/nexus-packs/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.entry-points."nexus_packs.providers"]
+tabular = "nexus_pack_tabular"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nexus_pack_tabular"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/README.md", "/LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

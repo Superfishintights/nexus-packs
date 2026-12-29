@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "name": "ruff",
+  "version": "1.0.0",
+  "description": "Read the Ruff version and list supported linters.",
+  "source": {
+    "kind": "cli",
+    "executable": "ruff",
+    "include": {
+      "linter": ["--output-format"],
+      "version": ["--output-format"]
+    }
+  }
+}

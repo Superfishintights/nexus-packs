@@ -1,0 +1,27 @@
+name: Report a bug
+description: Share a reproducible problem using synthetic data only.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include secrets, real provider output or private service details.
+        Report security issues privately through the Security tab.
+  - type: input
+    id: version
+    attributes:
+      label: Gateway version, Python version and OS
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce the issue with the demo or a synthetic fixture?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true

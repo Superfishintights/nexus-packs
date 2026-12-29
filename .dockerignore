@@ -1,0 +1,8 @@
+**
+!pyproject.toml
+!README.md
+!LICENSE
+!src/
+!src/nexus_packs/
+!src/nexus_packs/**/*.py
+!src/nexus_packs/**/*.json

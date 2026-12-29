@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": "items",
+  "version": "1.0.0",
+  "description": "Handwritten item service",
+  "source": {
+    "kind": "openapi",
+    "spec": "manual.yaml",
+    "base_url_env": "ITEMS_URL"
+  }
+}

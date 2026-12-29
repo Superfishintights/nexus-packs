@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nexus-packs"
+version = "1.0.0"
+description = "One MCP gateway for versioned API, CLI, Python and MCP tool packs"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{name = "Nexus Packs contributors"}]
+keywords = ["mcp", "agents", "openapi", "tools", "gateway"]
+dependencies = [
+  "fastmcp==4.2.12",
+  "mcp==2.4.1",
+  "anyio>=4.9,<5",
+  "httpx>=0.28,<1",
+  "httpx2>=2.10,<3",
+  "jsonschema>=4.23,<5",
+  "referencing>=0.35",
+  "packaging>=24",
+  "PyYAML>=6.0.2,<7",
+  "uvicorn>=0.32,<1",
+]
+[project.urls]
+Homepage = "https://github.com/Superfishintights/nexus-packs"
+Documentation = "https://github.com/Superfishintights/nexus-packs/tree/main/docs"
+Issues = "https://github.com/Superfishintights/nexus-packs/issues"
+[project.scripts]
+nexus-packs = "nexus_packs.cli:main"
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.11"]
+[tool.hatch.build.targets.wheel]
+packages = ["src/nexus_packs"]
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/docs", "/examples", "/scripts", "/packs", "/README.md", "/LICENSE", "/SECURITY.md", "/CONTRIBUTING.md", "/CHANGELOG.md", "/Dockerfile", "/.dockerignore"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+[tool.ruff]
+target-version = "py311"
+line-length = 100

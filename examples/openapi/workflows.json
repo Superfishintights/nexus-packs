@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "name": "workflows",
+  "version": "1.0.0",
+  "description": "Illustrative workflow service",
+  "source": {
+    "kind": "openapi",
+    "spec": "v1.json",
+    "base_url_env": "DEMO_SERVICE_URL",
+    "auth": {"header": "X-Workflow-Key", "env": "DEMO_WORKFLOW_KEY"}
+  }
+}

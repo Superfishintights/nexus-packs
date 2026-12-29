@@ -1,0 +1,130 @@
+[
+  [
+    "Stop all the running executions that match this filter.",
+    "n8n.stopManyExecutions"
+  ],
+  [
+    "Start a fresh evaluation run for the workflow.",
+    "n8n.createTestRun"
+  ],
+  [
+    "How many runs does this project have left before its quota resets?",
+    "n8n.getProjectExecutionUsage"
+  ],
+  [
+    "Update the matching row in the table, or insert it if it's missing.",
+    "n8n.upsertDataTableRow"
+  ],
+  [
+    "Upgrade an installed community package to a newer version.",
+    "n8n.updatePackage"
+  ],
+  [
+    "Move the quantity column to the front of the inventory table.",
+    "n8n.updateDataTableColumn"
+  ],
+  [
+    "Move this folder under a different parent in the same project.",
+    "n8n.updateFolder"
+  ],
+  [
+    "Which workflows use this data table?",
+    "n8n.getDataTableDependencies"
+  ],
+  [
+    "Which other workflows and agents depend on this workflow?",
+    "n8n.getWorkflowDependencies"
+  ],
+  [
+    "Which community packages are installed and have updates available?",
+    "n8n.getInstalledPackages"
+  ],
+  [
+    "Preview what would change if I pulled from the connected Git branch.",
+    "n8n.getSourceControlStatus"
+  ],
+  [
+    "What tags were attached to that particular execution?",
+    "n8n.getExecutionTags"
+  ],
+  [
+    "Bring this archived workflow back.",
+    "n8n.unarchiveWorkflow"
+  ],
+  [
+    "Take the agent offline and disconnect its live channels while keeping it available for editing.",
+    "n8n.unpublishAgent"
+  ],
+  [
+    "Show me the first ten rows of the inventory table sorted by item name.",
+    "n8n.listDataTableRows"
+  ],
+  [
+    "Save the revised instructions as the next version of this skill.",
+    "n8n.updateSkill"
+  ],
+  [
+    "Show me the revision history for this workflow.",
+    "n8n.getWorkflowHistory"
+  ],
+  [
+    "Move the workflow to a different team project.",
+    "n8n.transferWorkflow"
+  ],
+  [
+    "Show the result for each individual case in this evaluation run.",
+    "n8n.getTestCases"
+  ],
+  [
+    "Did all the triggers come online after the workflow was published?",
+    "n8n.getWorkflowPublicationStatus"
+  ],
+  [
+    "Find all the runs of this workflow that ended in an error yesterday.",
+    "n8n.getExecutions"
+  ],
+  [
+    "Cancel the evaluation test that's still running.",
+    "n8n.cancelTestRun"
+  ],
+  [
+    "What tools and skills did this agent have in the selected older version?",
+    "n8n.getAgentVersion"
+  ],
+  [
+    "Replace the tags on this workflow with the new set.",
+    "n8n.updateWorkflowTags"
+  ],
+  [
+    "Which workflows in this project are currently active?",
+    "n8n.getWorkflows"
+  ],
+  [
+    "Add a column for the delivery date to the existing data table.",
+    "n8n.createDataTableColumn"
+  ],
+  [
+    "What kinds of events can I stream to my logs?",
+    "n8n.getLogStreamingEventTypes"
+  ],
+  [
+    "Save my edits to the workflow as a draft and keep the current version live.",
+    "n8n.updateWorkflow"
+  ],
+  [
+    "Try that failed execution again.",
+    "n8n.retryExecution"
+  ],
+  [
+    "How many workflows and subfolders are in this folder?",
+    "n8n.getFolder"
+  ],
+  [
+    "Make a copy of this execution limit policy.",
+    "n8n.duplicateExecutionLimitPolicy"
+  ],
+  [
+    "What was the overall score for this workflow evaluation run?",
+    "n8n.getTestRun"
+  ]
+]
