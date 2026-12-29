@@ -37,6 +37,7 @@ class View:
     mode: str
     threshold: int
     operations: dict[str, Operation]
+    worker: dict | None = None
 
 
 class Registry:
@@ -229,10 +230,45 @@ class Registry:
             raise NexusError("Choose off, suggest or auto and a threshold from 2 to 10000.")
         db.execute("UPDATE profiles SET mode=?,threshold=? WHERE name=?", (mode, threshold, name))
 
+    @staticmethod
+    def _worker(db, profile):
+        # Absent in older installations. Never create a worker through a portable lock.
+        if not db.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='workers'"
+        ).fetchone():
+            return None
+        row = db.execute("SELECT document FROM workers WHERE profile=?", (profile,)).fetchone()
+        return decode(row[0]) if row else None
+
+    def bind_worker(self, profile, settings: dict | None):
+        """Record local consent, never an executable or executable arguments."""
+        with self.transaction(write=True) as db:
+            mode, _ = self._profile(db, profile)
+            old = self._worker(db, profile)
+            if settings is None:
+                if old:
+                    db.execute("DELETE FROM workers WHERE profile=?", (profile,))
+                return
+            if mode == "off" or (mode != "auto" and settings["auto"]):
+                raise NexusError("Enable a compatible improvement mode for this profile first.")
+            if old and {key: value for key, value in old.items() if key != "epoch"} == settings:
+                return old["epoch"]
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS workers(profile TEXT PRIMARY KEY REFERENCES profiles(name),document TEXT NOT NULL)"
+            )
+            epoch = uuid.uuid4().hex
+            db.execute(
+                "INSERT OR REPLACE INTO workers VALUES(?,?)",
+                (profile, encode({**settings, "epoch": epoch})),
+            )
+            return epoch
+
     def configure(self, name: str, mode: str, threshold: int):
         with self.transaction(write=True) as db:
-            self._profile(db, name)
+            old = self._profile(db, name)
             self._configure(db, name, mode, threshold)
+            if old != (mode, threshold) and self._worker(db, name):
+                db.execute("DELETE FROM workers WHERE profile=?", (name,))
 
     @staticmethod
     def _operations(db, profile: str | None = None, pack: str | None = None):
@@ -278,7 +314,8 @@ class Registry:
                 return previous
             mode, threshold = self._profile(db, profile) if profile else ("off", 3)
             ops = {op.name: op for op in self._operations(db, profile)}
-            view = View(generation, mode, threshold, ops)
+            worker = self._worker(db, profile) if profile and mode != "off" else None
+            view = View(generation, mode, threshold, ops, worker)
             self._views[key] = view
             return view
 

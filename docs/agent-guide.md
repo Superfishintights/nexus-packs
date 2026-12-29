@@ -8,7 +8,9 @@ With a direct surface the client gets each allowed tool separately. It can skip 
 
 ## Let a coding agent improve shared tools
 
-A trusted coding agent with separate, authorised CLI access can read `nexus-packs improve report PROFILE`. For untrusted clients an operator should prepare a reviewed, redacted report. The MCP interface itself has no administrator tools. The following is a suggested task for a maintainer.
+For automatic delivery, [connect a trusted worker](worker.md). The gateway saves a job when eligible activity reaches the threshold. The worker can learn a local calculation or pass a redacted problem to a coding queue. One profile cannot activate tools for another.
+
+For a manual investigation, a trusted coding agent with separate, authorised CLI access can read `nexus-packs improve report PROFILE`. For untrusted clients an operator should prepare a reviewed, redacted report. The MCP interface itself has no administrator tools. The following is a suggested task for a maintainer.
 
 > Find a recurring gap or expensive operation. Check visible tools and existing candidates first. Describe the smallest public-safe example that represents the task. For a repeated group of independent reads, propose a recipe using their existing names. For a missing capability, identify a supported API, MCP server, CLI or Python package. Use an isolated empty installation, verify the narrowest required permissions and compare the same successful and failing cases before and after. Show the candidate, evidence, required grants and rollback path. Keep production permissions and credentials separate.
 

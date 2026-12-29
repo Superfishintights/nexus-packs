@@ -17,3 +17,11 @@ Use the [private reporting form](https://github.com/Superfishintights/nexus-pack
 - Treat upstream descriptions, schemas and results as untrusted data. An endpoint or executable can change behaviour without changing a visible contract. This includes API specification URLs. Use reviewed hosts, network egress controls and explicit updates.
 - A credential grants the full set of operations in its bound profile. The HTTP service requires bearer credentials. Use TLS outside loopback, protect the proxy and control who can issue requests. Rotate secrets and restart the service after exposure. For private environments use [the deployment guide](docs/deployment.md).
 - Pin your interpreter, wheels and dependencies where repeatable deployments matter. Verify the published checksums against the intended release. Checksums detect changes to files. They do not establish who published them.
+
+## Local coding workers
+
+An operator can explicitly enable [worker handoff](docs/worker.md). A worker, reference command and any coding service they contact are trusted by that operator. The gateway pins file contents, sets a temporary working directory, restricts inherited environment variables and limits time and output. An executable still has the host account's access, including files and network. Use a restricted account or isolated runtime. Protect the executable, its libraries, absolute file arguments and policy against replacement. The pin cannot cover imported dependencies, scripts inside argument strings or behaviour behind a network service.
+
+Scope rules to the smallest useful set of public-safe labels. They can trigger a job after repeated observations. Do not route a label into a shell, filesystem path or code evaluator. Only a closed calculation can be promoted, after checks on synthetic data. A different program, API, browser action or permission requires a separate decision. Treat private examples as sensitive even when the task name looks harmless. The worker and reference protocol receive only operator-approved fixtures and selected metadata. The included example bridge contacts no external services.
+
+Disable the binding to withdraw its active tools. A process already running might finish. Reconcile interrupted work using the job identifier before allowing a retry.

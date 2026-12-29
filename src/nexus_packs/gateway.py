@@ -9,7 +9,7 @@ from contextlib import suppress
 from functools import cached_property
 
 from .errors import NexusError
-from .improve import Learner
+from .improve import Learner, handoff
 from .registry import Registry, View
 from .search import SearchIndex
 from .validation import RESPONSE_LIMIT, size, slug, validate_value
@@ -45,6 +45,8 @@ class Gateway:
             # Fail closed for learned capabilities while keeping ordinary grants usable.
             with suppress(sqlite3.Error, OSError, ValueError, KeyError):
                 plans = self.learner.recipes(self.profile, eligible)
+                if view.worker:
+                    plans.extend(handoff.tools(self.learner, self.profile, view))
         signature = (view.generation, tuple((p["name"], p["fingerprint"]) for p in plans))
         if self._signature != signature:
             operations = {n: op.public() for n, op in view.operations.items()}
@@ -129,6 +131,7 @@ class Gateway:
                 auto=view.mode == "auto",
                 threshold=view.threshold,
                 all_tools=all_tools,
+                worker=view.worker,
             )
 
     async def invoke(self, name: str, arguments: dict, *, client="cli", trace="", expected=None):
@@ -146,6 +149,8 @@ class Gateway:
             raise
         if name.startswith("recipes."):
             self._observe(client, trace, [], view)
+            if name.startswith(handoff.PREFIX):
+                return handoff.invoke(self, name, arguments, expected)
             plan = self.detail(name)
             if expected and expected != plan["fingerprint"]:
                 raise NexusError(_UNAVAILABLE)

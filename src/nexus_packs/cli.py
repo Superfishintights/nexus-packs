@@ -155,6 +155,11 @@ def parser():
         )
         call.add_argument("--trace", default="", help="Opaque work ID for opt-in sequence learning")
         _profile(call)
+    from .improve import worker
+
+    worker.arguments(
+        action("worker", "Send recurring gaps to a local, operator-approved coding worker")
+    )
     improve = action("improve", "Configure and inspect local, opt-in recipe learning")
     modes = improve.add_subparsers(dest="operation", required=True)
     for mode in ("configure", "report", "record", "track", "propose", "share", "promote", "retire"):
@@ -163,6 +168,9 @@ def parser():
         if mode == "track":
             child.add_argument("--kind", choices=["command", "script", "task"], default="command")
             child.add_argument("--label")
+            child.add_argument(
+                "--revision", default="1", help="Non-sensitive input contract version"
+            )
             child.epilog = "Append -- PROGRAM [ARG ...] to run an explicit local command."
         if mode == "configure":
             child.add_argument("--mode", choices=("off", "suggest", "auto"), required=True)
@@ -235,7 +243,7 @@ def _learning(gateway: Gateway, args):
     if action == "track":
         from .tracking import track
 
-        return track(gateway, args.kind, args.label, args.program)
+        return track(gateway, args.kind, args.label, args.program, args.revision)
     if action == "share":
         plan = gateway.detail(args.name)
         if not args.name.startswith("recipes.") or not plan.get("steps"):
@@ -274,9 +282,21 @@ def _learning(gateway: Gateway, args):
         return learn.propose(profile, steps, allowed)
     if action == "report":
         learn.recipes(profile, allowed)
-        return learn.report(profile, all_tools=tools, enabled=view.mode != "off")
+        report = learn.report(profile, all_tools=tools, enabled=view.mode != "off")
+        if view.worker:
+            from .improve import handoff
+
+            handoff.annotate(report, learn, profile, view)
+        return report
     if action == "record":
-        learn.external(profile, _input("-"), allowed, threshold=view.threshold, all_tools=tools)
+        learn.external(
+            profile,
+            _input("-"),
+            allowed,
+            threshold=view.threshold,
+            all_tools=tools,
+            worker=view.worker,
+        )
     elif action == "promote":
         learn.promote(profile, args.name, allowed)
     else:
@@ -287,6 +307,10 @@ def _learning(gateway: Gateway, args):
 async def run(args):
     store = Registry(args.home)
     key = args.action
+    if key == "worker":
+        from .improve import worker
+
+        return worker.command(store, args)
     if key == "new":
         from .author import scaffold
 
@@ -471,6 +495,13 @@ def main(argv=None):
                 print(json.dumps(result, indent=2, ensure_ascii=True))
             else:
                 print(encode(result))
+        if (
+            args.action == "worker"
+            and args.operation == "run"
+            and args.once
+            and any(j["state"] == "failed" for j in result["jobs"])
+        ):
+            return 1
         if args.action == "doctor" and not result["ok"]:
             return 1
         return 0

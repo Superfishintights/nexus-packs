@@ -2,6 +2,22 @@
 
 An operator controls packages and access from the local CLI. A connected client cannot install a package, import a lock or grant itself an operation. Keep the installation home private, including backups.
 
+## Upgrade the gateway
+
+Back up the private installation home and stop its clients and any worker process before changing the environment. For an existing uv installation of the core package, run the following commands.
+
+```sh
+uv tool install --reinstall https://github.com/Superfishintights/nexus-packs/releases/download/v1.1.0/nexus_packs-1.1.0-py3-none-any.whl
+nexus-packs doctor
+nexus-packs update --all --trust
+```
+
+Include any optional packs that you previously installed with `--with`. The [two-pack example](native-packs.md#install-from-the-release-with-uv) installs the core and both providers together. If you used a dedicated Python environment, activate it and run `python -m pip install --upgrade` with the same gateway wheel URL. Keep the same installation home. Do not run `init` again.
+
+The gateway 1.1.0 release keeps the demo, calendar and table provider versions at 1.0.0. Existing approvals for unchanged contracts survive the upgrade. Run the last preview only if the installed discovery sources are still trusted. New [worker bindings](worker.md) require separate local approval.
+
+To go back, disable each worker with `nexus-packs worker disable PROFILE`, stop the processes, reinstall the [previous wheel](https://github.com/Superfishintights/nexus-packs/releases/tag/v1.0.0) and verify the original profile with `doctor`. This changes the gateway executable. To revert an individual provider, use [package rollback](#roll-back).
+
 ## Start a new pack
 
 `new` prints a versioned JSON definition. It does not start a process or fetch a specification. Inspect the result, edit it as needed and install it from a file. Use a new output filename.

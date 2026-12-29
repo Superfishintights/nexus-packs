@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- Added opt-in, profile-specific worker handoff for recurring gaps, failures and expensive work. The queue deduplicates deliveries, invalidates changed inputs and blocks blind retries.
+- Added a local example that infers new calculations from synthetic examples and checks them against an independently approved previous method. A single scoped rule can handle several labels.
+- Added operator-controlled promotion, use measurements and withdrawal. Worker approvals and job history stay outside exported locks.
+- Kept the demo provider version independent of the gateway, preserving 1.0.0 contracts through this upgrade.
+- Added [worker setup](docs/worker.md) and a [matched comparison](scripts/benchmark-worker.py). Existing installations need no worker.
+
 ## 1.0.0
 
 First public release.

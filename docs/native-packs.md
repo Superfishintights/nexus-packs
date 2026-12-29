@@ -15,7 +15,7 @@ accept data from the caller. Neither needs an account or a service key.
 If you used the main [quick start](../README.md#install-and-try-it), use [uv's additional dependencies](https://docs.astral.sh/uv/concepts/tools/) to install both packs into the same tool environment. The following command recreates that environment. Include any other packages you want to keep using with this gateway. Your installation home holds the registry separately.
 
 ```sh
-uv tool install --reinstall --with https://github.com/Superfishintights/nexus-packs/releases/download/v1.0.0/nexus_pack_calendar-1.0.0-py3-none-any.whl --with https://github.com/Superfishintights/nexus-packs/releases/download/v1.0.0/nexus_pack_tabular-1.0.0-py3-none-any.whl https://github.com/Superfishintights/nexus-packs/releases/download/v1.0.0/nexus_packs-1.0.0-py3-none-any.whl
+uv tool install --reinstall --with https://github.com/Superfishintights/nexus-packs/releases/download/v1.1.0/nexus_pack_calendar-1.0.0-py3-none-any.whl --with https://github.com/Superfishintights/nexus-packs/releases/download/v1.1.0/nexus_pack_tabular-1.0.0-py3-none-any.whl https://github.com/Superfishintights/nexus-packs/releases/download/v1.1.0/nexus_packs-1.1.0-py3-none-any.whl
 nexus-packs providers
 nexus-packs install native:tabular native:calendar --trust
 nexus-packs grant local tabular.group_counts calendar.find_overlaps --composable

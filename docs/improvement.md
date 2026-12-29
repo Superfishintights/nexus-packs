@@ -1,5 +1,7 @@
 # Turn repeated reads into reusable tools
 
+For gaps that need a new calculation, an optional [worker](worker.md) can automatically receive a job and build a tool.
+
 A recipe gives a group of independent reads one name. Each call supplies fresh
 arguments for every step. The gateway can run the reads concurrently and returns
 the results in step order. A recipe cannot pass one step's output to another.
@@ -133,8 +135,7 @@ nexus-packs improve report local
 Use `script`, `command` or `task` for `kind`. The label starts with a lowercase
 letter and can contain up to 48 lowercase letters, digits or hyphens. Optional
 fields are `request_bytes`, `response_bytes` and `tool` (a visible tool name).
-The importer rejects extra fields. Imported events cannot train or activate
-a recipe.
+Use the optional `event_id` to deduplicate a delivery. Use `revision` to distinguish changed script interfaces. The importer rejects unknown fields. Imported events cannot train a grouped read recipe. If an operator separately enables [worker handoff](worker.md), qualifying observations can enqueue a job under that profile's approved rules.
 
 A local coding agent can read `gaps` and `suggestions` from the JSON report.
 Repeated external work can point to an existing tool by an explicit name or
@@ -173,4 +174,4 @@ nexus-packs improve propose local --file text-job.json
 
 The file contains the step names and contract digests only. Check these names before sharing. The receiver validates each permission and fingerprint, builds a fresh input schema and runs the benchmark locally. A new job starts as a candidate. Review the report and promote the new local name. With no local timing history, its first successful use establishes the timing baseline.
 
-For recurring gaps outside the available reads, any trusted coding agent can consume `improve report` as JSON. Ask it to check existing operations, use [a source definition](updates.md) or [a native package](native-packs.md) when necessary, and validate the new capability in a separate home before an operator grants it. A repeated failure or an expensive call is evidence for investigation, never permission to execute a command.
+To send recurring gaps to a trusted coding agent without a manual prompt, [configure a worker](worker.md#connect-a-coding-agent). `improve report` includes worker status and suggests the resulting tool when a calculation covers a previously missing job. A new provider still needs an operator-reviewed [source definition](updates.md) or [native package](native-packs.md).

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "nexus-packs"
-version = "1.0.0"
+version = "1.1.0"
 description = "One MCP gateway for versioned API, CLI, Python and MCP tool packs"
 readme = "README.md"
 license = "MIT"

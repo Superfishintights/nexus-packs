@@ -2,14 +2,14 @@
 
 Give coding assistants and other MCP clients one place to find and run the tools you choose. Connect an API, a local program, a Python package or another MCP server. Use different profiles for different clients, and review what changed before you update a package.
 
-**[Install](#install-and-try-it) · [Connect a client](docs/clients.md) · [Add tools](#choose-a-source) · [Share a server](docs/deployment.md) · [Releases](https://github.com/Superfishintights/nexus-packs/releases)**
+**[Install](#install-and-try-it) · [Connect a client](docs/clients.md) · [Add tools](#choose-a-source) · [Automatic handoff](docs/worker.md) · [Share a server](docs/deployment.md) · [Releases](https://github.com/Superfishintights/nexus-packs/releases)**
 
 ## Install and try it
 
 Use Python 3.11 or newer. With [uv](https://docs.astral.sh/uv/), install the versioned wheel in its own environment.
 
 ```sh
-uv tool install https://github.com/Superfishintights/nexus-packs/releases/download/v1.0.0/nexus_packs-1.0.0-py3-none-any.whl
+uv tool install https://github.com/Superfishintights/nexus-packs/releases/download/v1.1.0/nexus_packs-1.1.0-py3-none-any.whl
 nexus-packs init
 nexus-packs doctor
 nexus-packs call demo.stats --args '{"text":"blue sky"}'
@@ -17,7 +17,9 @@ nexus-packs call demo.stats --args '{"text":"blue sky"}'
 
 Expect `{"result":{"characters":8,"lines":1,"words":2}}`. The demo needs no account, model subscription or listening port. Run `init` once per installation. Use `init --empty` to start without the demo tools. If the command is missing after installation, see the [uv tool directory guide](https://docs.astral.sh/uv/concepts/tools/#the-tool-executable-directory).
 
-Without uv, download the [source archive](https://github.com/Superfishintights/nexus-packs/releases/tag/v1.0.0) and use the guide for [Windows](docs/windows.md) or [Linux and macOS](docs/clients.md#install-and-initialise). On Windows PowerShell you can avoid command-line JSON quoting with `'{"text":"blue sky"}' | nexus-packs call demo.stats --args -`.
+Without uv, download the [source archive](https://github.com/Superfishintights/nexus-packs/releases/tag/v1.1.0) and use the guide for [Windows](docs/windows.md) or [Linux and macOS](docs/clients.md#install-and-initialise). On Windows PowerShell you can avoid command-line JSON quoting with `'{"text":"blue sky"}' | nexus-packs call demo.stats --args -`.
+
+Already on 1.0.0? Stop the gateway first and follow [the upgrade steps](docs/updates.md#upgrade-the-gateway). Your current tools and permissions stay in the installation home. Workers are off until you enable one.
 
 ### Let an agent use the demo
 
@@ -82,7 +84,13 @@ nexus-packs improve report local
 
 After repeated successful sequences, Nexus Packs can build and benchmark a reusable **read recipe**, expose it to that profile and retire it after failures, slowdowns or a grant change. Each use supplies fresh inputs. Only approved composable reads qualify. The learner stores names, counts, timings and sizes, leaving arguments and results out of its history. It runs as work arrives and needs no background service.
 
-[Try the full recipe walkthrough](docs/improvement.md), including opt-in command timing, gaps for a coding agent and transfer to another installation. Broader integrations still require trusted code or an operator-approved provider. The gateway does not execute generated scripts.
+[Try the recipe walkthrough](docs/improvement.md) for ordinary combinations of reads.
+
+### Build a missing calculation automatically
+
+An optional [local worker](docs/worker.md) picks up recurring scripts, expensive calls and failures as activity arrives. Start with `nexus-packs worker example ./example --family`. One reviewed rule can cover multiple calculations. For example, the worker can learn separate tools for open and closed work, check each against a trusted script on unseen examples, and publish each successful calculation only to that profile.
+
+The included worker runs locally without a model account. You can plug in a coding agent through [a small JSON interface](docs/worker.md#connect-a-coding-agent). Only a bounded calculation on the caller's data can pass automatic promotion. The gateway cannot execute generated code or grant itself access to a new provider.
 
 ## Run it where the data belongs
 

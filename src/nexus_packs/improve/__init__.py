@@ -12,6 +12,7 @@ from nexus_packs.errors import NexusError
 from nexus_packs.search import SearchIndex
 from nexus_packs.validation import digest, encode, slug
 
+from . import handoff
 from .recipe import benchmark, binding, descriptor, expand, recipe_name
 
 _SCHEMA = """
@@ -180,7 +181,7 @@ class Learner:
         except FileExistsError:
             pass
         with self._connection(write=False) as db:
-            db.executescript(_SCHEMA)
+            db.executescript(_SCHEMA + handoff.SCHEMA)
 
     @contextmanager
     def _connection(self, *, write=True):
@@ -207,6 +208,7 @@ class Learner:
         auto: bool = False,
         threshold: int = 3,
         all_tools: dict | None = None,
+        worker: dict | None = None,
     ) -> None:
         """Record one gateway dispatch. Only successful, granted reads can form plans."""
         _check(profile, threshold, auto)
@@ -227,6 +229,10 @@ class Learner:
                 name = event.get("name")
                 if name in visible:
                     _record(db, profile, "gateway", name, name, threshold, event)
+                    if worker:
+                        handoff.notice(
+                            db, profile, worker, "gateway", name, name, event, visible, threshold
+                        )
                     if event["ok"] and binding([name], catalog):
                         items.append([name, event["elapsed_ms"]])
             if not 1 <= len(items) == len(events) <= 8:
@@ -264,10 +270,23 @@ class Learner:
         *,
         threshold: int = 3,
         all_tools: dict | None = None,
+        worker: dict | None = None,
     ) -> None:
         """Record an operator-labelled external action. Imports cannot train plans."""
         _check(profile, threshold)
-        allowed = {"kind", "label", "ok", "elapsed_ms", "request_bytes", "response_bytes", "tool"}
+        allowed = {
+            "kind",
+            "label",
+            "ok",
+            "elapsed_ms",
+            "request_bytes",
+            "response_bytes",
+            "tool",
+            "revision",
+            "event_id",
+        }
+        if isinstance(event, dict):
+            handoff.revision(event.get("revision", "1"))
         if not isinstance(event, dict) or set(event) - allowed:
             raise NexusError("Unexpected external event fields.")
         kind = event.get("kind")
@@ -277,6 +296,8 @@ class Learner:
         tool = event.get("tool")
         visible = catalog if all_tools is None else all_tools
         with self._connection() as db:
+            if handoff.replay(db, profile, event):
+                return
             active = _refresh(db, profile, catalog)
             names = set(visible) | {plan["name"] for plan in active}
             if tool is not None and (not isinstance(tool, str) or tool not in names):
@@ -286,6 +307,8 @@ class Learner:
                 if len(matches) == 1 and visible[matches[0]].get("effect") == "read":
                     tool = matches[0]
             _record(db, profile, kind, label, tool, threshold, event)
+            if worker:
+                handoff.notice(db, profile, worker, kind, label, tool, event, visible, threshold)
 
     def recipes(self, profile: str, catalog: dict) -> list[dict]:
         with self._connection() as db:

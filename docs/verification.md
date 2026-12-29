@@ -1,6 +1,39 @@
 # Verification and measurements
 
-The following checks were run for version 1.0.0. They separate a real upstream program from sample data and a measured process from a hosted deployment.
+## Version 1.1.0
+
+The Linux matrix passed 426 offline tests on each of CPython 3.11, 3.12, 3.13 and 3.14. The four [Git and Time integration checks](standard-servers.md) also passed. The tests use temporary homes. No paid coding service, real account data or machine-wide scheduler is needed.
+
+### Build and use a new calculation
+
+Run the [worker comparison](../scripts/benchmark-worker.py) in an environment with the gateway installed.
+
+```sh
+python scripts/benchmark-worker.py --rounds 50
+```
+
+Three tracked runs of an independent script produce one job. The local worker infers a filter and a sum from two synthetic examples. The operator checks three new cases against the script and rejects two invalid requests. Processing the queue once, including command startup, took about 471 ms. A different profile cannot use the tool. Retirement blocks the same tool in the open session.
+
+The benchmark shuffles three routes for every round. Each route receives the same fresh synthetic rows and must match an independently calculated total. The timing includes launching each standalone command. The last route reuses a connected MCP client over real stdio.
+
+| Route | Correct results | Median | 95th percentile |
+| --- | ---: | ---: | ---: |
+| Original Python script | 50/50 | 14.78 ms | 17.65 ms |
+| Fresh gateway CLI process | 50/50 | 147.43 ms | 182.94 ms |
+| Connected MCP session | 50/50 | 3.76 ms | 4.91 ms |
+
+Keep the original script for a one-off command if startup time matters. A connected agent can reuse the generated tool without starting a new program each time. These are local observations. The separate promotion benchmark in `worker status` compares evaluation with a pinned reference subprocess and excludes client and server transport. Neither measurement includes model tokens or cloud latency.
+
+### Other checks
+
+- A listener started before any observations picked up repeated work without a per-job command. A [single family rule](worker.md#cover-more-than-one-task-with-one-approval) produced distinct open and closed calculations. An ambiguous case stayed unavailable.
+- The tests cover simultaneous producers and consumers, replayed and conflicting event IDs, interrupted claims, changed scripts and revisions, cancellation, stale replies, invalid programs, failed reference checks, scope changes, active-session visibility and withdrawal.
+- A test upgraded a disposable installation from the original 1.0.0 wheel. Existing grants, recipes and history survived, and an exported configuration carried no worker approval. Disabling the binding and reinstalling 1.0.0 restored use of the same registry.
+- Windows CPython 3.13 under isolated Wine exercised setup with Unicode file paths, the trusted worker and reference subprocesses, a repeated delivery, a fresh call and retirement. Native Windows, PowerShell installation, macOS and hosted cloud environments still require local verification.
+
+## Version 1.0.0 baseline
+
+The following results describe the first release. They separate a real upstream program from synthetic data and a measured process from a hosted deployment.
 
 ## Reproduce the checks
 
@@ -69,8 +102,8 @@ The test from [0.15.10](https://pypi.org/project/ruff/0.15.10/) to [0.17.8](http
 Build the image from the checkout. The [container check](../scripts/smoke-container.py) starts a disposable container with no external network or published ports, runs the MCP client inside it and stops it.
 
 ```sh
-docker build -t nexus-packs:1.0.0 .
-python scripts/smoke-container.py nexus-packs:1.0.0
+docker build -t nexus-packs:1.1.0 .
+python scripts/smoke-container.py nexus-packs:1.1.0
 ```
 
 Use your own representative data and failure cases before trusting a new provider. Exact timings vary with the machine, package versions and system load.

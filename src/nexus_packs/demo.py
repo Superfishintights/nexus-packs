@@ -2,7 +2,7 @@
 
 import re
 
-from . import __version__
+_VERSION = "1.0.0"  # The bundled provider has its own release cycle.
 
 
 def describe() -> dict:
@@ -20,7 +20,7 @@ def describe() -> dict:
     return {
         "format": 1,
         "name": "demo",
-        "version": __version__,
+        "version": _VERSION,
         "description": "Local text utilities. No accounts or network needed.",
         "source": {"kind": "native", "provider": "demo"},
         "tools": [

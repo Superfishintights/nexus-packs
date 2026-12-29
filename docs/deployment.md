@@ -14,9 +14,9 @@ A local client can run `nexus-packs serve --profile local` as its child process.
 Use [client setup](clients.md) for an ordinary laptop. If public downloads are restricted, use an approved package mirror or prepare a wheel directory on a connected machine with the **same platform, Python and CPU architecture**. Download the release wheels first and verify their checksums. For a Python virtual environment, the following example prepares a directory on one system and installs it on another.
 
 ```sh
-python -m pip download --only-binary=:all: --dest wheelhouse ./nexus_packs-1.0.0-py3-none-any.whl
+python -m pip download --only-binary=:all: --dest wheelhouse ./nexus_packs-1.1.0-py3-none-any.whl
 # Transfer the reviewed wheelhouse through your approved process.
-python -m pip install --no-index --find-links=wheelhouse nexus-packs==1.0.0
+python -m pip install --no-index --find-links=wheelhouse nexus-packs==1.1.0
 ```
 
 Keep testing and production separate with `nexus-packs --home DIRECTORY ...`. Run the gateway as an account with only the necessary file and network access. Profiles enforce gateway access, but anyone with access to the registry can administer it. Do not give untrusted clients a shell on the gateway host.
@@ -57,15 +57,19 @@ nexus-packs batch --args '[{"name":"demo.upper","arguments":{"text":"here"}},{"n
 
 The remote gateway sees the arguments to `team.demo.stats`. It does not receive the local operation's arguments. Remote consent and local grants are independent. Each gateway wraps the response in a `result` field. A removed upstream tool fails its next call. Refresh the local pack to remove the outdated listing. Avoid routing a gateway back into itself.
 
+## Worker placement
+
+An [optional worker](worker.md) runs as a separate operator process beside the installation that owns the registry. Use the same private home for both processes. Store trusted commands and synthetic cases on that host. The HTTP service has no worker management or arbitrary command endpoint. Shared deployments should use a single persistent local disk for the worker queue. A portable lock never enables a worker. Use the default worker-free configuration for ephemeral instances.
+
 ## Container
 
 Build from the source archive. The image runs as UID 10001. The demo needs no upstream credentials.
 
 ```sh
-docker build -t nexus-packs:1.0.0 .
+docker build -t nexus-packs:1.1.0 .
 export NEXUS_PACKS_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
 docker run --rm -p 127.0.0.1:8080:8080 -e NEXUS_PACKS_TOKEN \
-  -v nexus-data:/data nexus-packs:1.0.0
+  -v nexus-data:/data nexus-packs:1.1.0
 ```
 
 The default host allowlist accepts `localhost:8080` and `127.0.0.1:8080`. The default binding is `local=NEXUS_PACKS_TOKEN`. Configure `NEXUS_PACKS_ALLOWED_HOSTS` and `NEXUS_PACKS_BINDINGS` as comma-separated lists with no spaces. Set `NEXUS_PACKS_SURFACE=direct` for individual tools. The process reads `PORT` and defaults to 8080.

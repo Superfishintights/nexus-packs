@@ -12,6 +12,7 @@ from contextlib import closing
 
 from .errors import NexusError
 from .gateway import Gateway
+from .improve.handoff import revision
 from .validation import encode, slug
 
 
@@ -28,7 +29,9 @@ def _anonymous_label(gateway: Gateway, program: list[str]) -> str:
     return "job-" + signature.hex()[:24]
 
 
-def track(gateway: Gateway, kind: str, label: str | None, program: list[str]) -> int:
+def track(
+    gateway: Gateway, kind: str, label: str | None, program: list[str], version: str = "1"
+) -> int:
     view = gateway.store.view(gateway.profile)
     if view.mode == "off":
         raise NexusError("Enable local improvement before tracking an external command.")
@@ -36,6 +39,7 @@ def track(gateway: Gateway, kind: str, label: str | None, program: list[str]) ->
         raise NexusError("Put the explicit local command after --.")
     if os.name == "nt" and program[0].lower().endswith((".cmd", ".bat")):
         raise NexusError("Use a native executable for Windows tracking.")
+    revision(version)
     label = slug(label) if label is not None else _anonymous_label(gateway, program)
     learner = gateway.learner
     started = time.perf_counter()
@@ -47,6 +51,7 @@ def track(gateway: Gateway, kind: str, label: str | None, program: list[str]) ->
     code = result.returncode
     event = {
         "kind": kind,
+        "revision": version,
         "label": label,
         "ok": code == 0,
         "elapsed_ms": (time.perf_counter() - started) * 1000,
@@ -56,7 +61,12 @@ def track(gateway: Gateway, kind: str, label: str | None, program: list[str]) ->
         if view.mode != "off":
             all_tools, eligible = gateway._maps(view)
             learner.external(
-                gateway.profile, event, eligible, threshold=view.threshold, all_tools=all_tools
+                gateway.profile,
+                event,
+                eligible,
+                threshold=view.threshold,
+                all_tools=all_tools,
+                worker=view.worker,
             )
     except Exception:  # noqa: BLE001 - An observation cannot change a completed command's exit code.
         print("The program finished, but its timing could not be recorded.", file=sys.stderr)
